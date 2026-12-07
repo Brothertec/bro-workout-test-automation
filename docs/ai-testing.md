@@ -8,7 +8,8 @@ no VS Code, seguido da configuração dos agentes de testes.
 ## Estado atual
 
 - Codex: servidor MCP reconhecido e navegação validada.
-- Claude Code: configuração criada; conexão ainda não validada.
+- Claude Code: servidor MCP reconhecido pelo `.mcp.json` e navegação
+  validada em 07/12/2026 (https://example.com, título Example Domain).
 - Definições de planner, generator e healer geradas para Codex.
 - Planner validado: preparação pelo seed e salvamento do plano.
 - Generator validado: três testes smoke gerados e aprovados.
@@ -25,8 +26,8 @@ no VS Code, seguido da configuração dos agentes de testes.
 - Google Chrome instalado.
 - Acesso à rede para obter o pacote do servidor MCP.
 
-Para Claude Code, é necessário ter o cliente instalado e validar
-separadamente a conexão.
+Para Claude Code, é necessário ter o cliente instalado e iniciar a
+sessão na raiz do repositório.
 
 ## Arquivos de configuração
 
@@ -55,6 +56,19 @@ Resultado esperado: título `Example Domain`.
 A navegação foi validada nesse endereço. Isso não equivale à execução
 dos testes do Bro Workout.
 
+## Validação no Claude Code
+
+1. Iniciar uma sessão do Claude Code com a pasta
+   `bro-workout-test-automation` como diretório de trabalho.
+2. Aprovar o servidor `playwright` declarado no `.mcp.json`, se solicitado.
+3. Confirmar que as ferramentas `mcp__playwright__*` estão disponíveis.
+4. Fazer o mesmo pedido usado na validação do Codex.
+
+Resultado esperado: título `Example Domain`.
+
+Uma sessão iniciada na pasta acima do repositório não carrega o
+`.mcp.json`, e as ferramentas do `playwright` não aparecem.
+
 ## Problemas encontrados durante o setup
 
 ### Servidor ausente no chat
@@ -82,5 +96,4 @@ Este setup não define uma migração dos testes existentes.
 
 ## Próximos passos
 
-- Validar o MCP no Claude Code quando essa etapa for retomada.
 - Revisar as instruções geradas dos agentes conforme os padrões do projeto.
